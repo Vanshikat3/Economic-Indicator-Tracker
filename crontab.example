@@ -1,0 +1,10 @@
+# crontab.example  —  local / VPS scheduling alternative to GitHub Actions
+#
+# Install:   crontab -e   then paste (edit the absolute path + venv path).
+# Logs go to data/cron.log so you can debug silent failures.
+#
+# Daily refresh of the auto-fetchable feeds at 08:00 IST:
+0 8 * * *  cd /abs/path/india-macro-tracker && /abs/path/.venv/bin/python -m ingestion.runner >> data/cron.log 2>&1
+#
+# Markets more often (every weekday, 18:30 IST after US close caught up):
+30 18 * * 1-5  cd /abs/path/india-macro-tracker && /abs/path/.venv/bin/python -m ingestion.runner --only yfinance >> data/cron.log 2>&1
